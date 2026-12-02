@@ -248,6 +248,20 @@ document.addEventListener( 'DOMContentLoaded', () => {
   }
   nav.before( toolbar );
   body.classList.add( 'll-bag-has-toolbar' );
+
+
+  const form = document.getElementById( 'posts-filter' );
+  const searchSubmit = document.getElementById( 'search-submit' );
+  if ( form && searchSubmit ) {
+    form.addEventListener( 'keydown', ( e ) => {
+      if ( e.key !== 'Enter' || e.isComposing ) return;
+      const field = e.target;
+      if ( !( field instanceof HTMLInputElement ) || !/^(text|search|number)$/.test( field.type ) ) return;
+      if ( field.closest( '.inline-edit-row' ) ) return;
+      e.preventDefault();
+      searchSubmit.click();
+    } );
+  }
 } )();
 
 ( function postListOrder() {
@@ -694,23 +708,23 @@ document.addEventListener( 'DOMContentLoaded', () => {
  * longer fits. (Server-side, SettingsPage::validateCategoryNav() enforces the same.)
  */
 ( () => {
-  const NAV      = 'field_ll_ba_category_nav';
+  const NAV = 'field_ll_ba_category_nav';
   const TAXONOMY = 'field_ll_ba_category_nav_taxonomy';
-  const TERM     = 'field_ll_ba_category_nav_term';
+  const TERM = 'field_ll_ba_category_nav_term';
 
   const syncRow = ( row ) => {
-    const taxSelect  = row?.querySelector( `.acf-field[data-key="${TAXONOMY}"] select` );
+    const taxSelect = row?.querySelector( `.acf-field[data-key="${TAXONOMY}"] select` );
     const termSelect = row?.querySelector( `.acf-field[data-key="${TERM}"] select` );
     if ( !taxSelect || !termSelect ) return;
 
     const taxLabel = taxSelect.value ? taxSelect.selectedOptions[0]?.textContent.trim() : '';
-    let keepValue  = false;
+    let keepValue = false;
 
     termSelect.querySelectorAll( 'optgroup' ).forEach( ( group ) => {
       const match = taxLabel !== '' && group.label === taxLabel;
-      group.hidden   = !match;
+      group.hidden = !match;
       group.disabled = !match;
-      if ( match && [ ...group.querySelectorAll( 'option' ) ].some( ( o ) => o.value === termSelect.value ) ) {
+      if ( match && [...group.querySelectorAll( 'option' )].some( ( o ) => o.value === termSelect.value ) ) {
         keepValue = true;
       }
     } );
