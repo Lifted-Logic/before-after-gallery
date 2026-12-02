@@ -103,7 +103,7 @@ $provider_link   = $provider_term ? get_field( 'll_ba_provider_link',  'term_' .
         </div>
 
       <?php elseif ( $card_image['option'] === 'two-images' ) : ?>
-        <div class="<?= $is_stacked ? 'll-ba-slider-card__stacked' : 'll-ba-slider-card__side-by-side' ?>">
+        <div class="<?= $is_stacked ? 'll-ba-slider-card__stacked' : 'll-ba-slider-card__side-by-side' ?>"<?= $is_stacked && ! empty( $card_image['ratio_value'] ) ? ' style="--ll-ba-ratio:' . esc_attr( round( (float) $card_image['ratio_value'], 4 ) ) . '"' : '' ?>>
           <?php if ( $card_image['before_image_id'] ) : ?>
             <div class="ll-ba-slider-card__image <?= $card_image['ratio'] ?>">
               <?php bag_include_partial( 'fit-image', [

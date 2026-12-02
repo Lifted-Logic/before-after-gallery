@@ -12,7 +12,7 @@
 
 .ll-ba-single__ratio--wide {
   aspect-ratio: 16 / 9;
-  --ratio: 1.7778;
+  --ratio: (16 / 9);
 }
 
 .ll-ba-single__ratio--panorama {
@@ -22,14 +22,14 @@
 
 .ll-ba-single__ratio--vertical {
   aspect-ratio: 4 / 5;
-  --ratio: 0.8;
+  --ratio: (4 / 5);
 }
 
 /* Site-wide custom default (Settings → Default Image Ratio); the variables are printed on :root
    by TemplateLoader::enqueueCssOverrides(). Preset defaults use their own class above. */
 .ll-ba-single__ratio--default {
   aspect-ratio: var(--ll-ba-default-ratio, 16 / 9);
-  --ratio: var(--ll-ba-default-ratio-value, 1.7778);
+  --ratio: var(--ll-ba-default-ratio-value, (16 / 9));
 }
 
 /* Layout
