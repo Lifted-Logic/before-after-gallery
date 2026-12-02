@@ -100,6 +100,10 @@
     }
   }
 
+  .ll-ba-slider-card__single-image .fit-image img {
+    width: 100%;
+  }
+
   .ll-ba-slider-card__image.ll-ba-single__ratio--panorama,
   .ll-ba-slider-card__image.ll-ba-single__ratio--wide,
   .ll-ba-slider-card__image.ll-ba-single__ratio--landscape {

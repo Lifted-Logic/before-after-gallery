@@ -114,6 +114,10 @@
     }
   }
 
+  .ll-ba-card__single-image .fit-image img {
+    width: 100%;
+  }
+
   .ll-ba-card__video-image img {
     object-fit: cover;
     width: 100%;
