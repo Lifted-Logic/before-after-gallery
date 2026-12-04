@@ -22,9 +22,10 @@ $color_theme = $component_data['color_theme'] ?? '';
 $hide_provider = !empty( $component_data['hide_provider'] );
 
 if ( empty( $posts ) ) return;
+$component_id = !empty( $component_args['id'] ) ? (string) $component_args['id'] : '';
 ?>
 
-<div class="ll-ba-related-bna <?= esc_attr( $color_theme ) ?> component-spacing ba_grid-cols-container">
+<div<?= $component_id ? ' id="' . esc_attr( $component_id ) . '"' : '' ?> class="ll-ba-related-bna <?= esc_attr( $color_theme ) ?> component-spacing ba_grid-cols-container">
   <div class="ll-ba-related-bna__container">
     <div class="ll-ba-related-bna__heading-content">
       <?php if ( $content ) : ?>

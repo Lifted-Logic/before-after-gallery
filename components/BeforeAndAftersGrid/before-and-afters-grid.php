@@ -26,9 +26,10 @@ if ( empty( $posts ) ) return;
 if ( !in_array( $columns, [ 2, 3, 4 ], true ) ) $columns = 3;
 
 $extra_classes = implode( ' ', array_map( 'sanitize_html_class', apply_filters( 'lifted_logic/bag/grid_classes', [] ) ) );
+$component_id = !empty( $component_args['id'] ) ? (string) $component_args['id'] : '';
 ?>
 
-<div class="ll-ba-bag-grid ba_grid-cols-container component-spacing<?= $extra_classes ? ' ' . $extra_classes : '' ?>">
+<div<?= $component_id ? ' id="' . esc_attr( $component_id ) . '"' : '' ?> class="ll-ba-bag-grid ba_grid-cols-container component-spacing<?= $extra_classes ? ' ' . $extra_classes : '' ?>">
   <div class="ll-ba-bag-grid__header">
     <div class="ll-ba-bag-grid__header-stack">
       <?php if ( $content ) : ?>

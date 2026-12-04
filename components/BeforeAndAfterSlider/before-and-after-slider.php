@@ -22,9 +22,10 @@ $layout       = $component_data['layout']       ?? 'content-image';
 $hide_provider = !empty( $component_data['hide_provider'] );
 
 if ( empty( $posts ) ) return;
+$component_id = !empty( $component_args['id'] ) ? (string) $component_args['id'] : '';
 ?>
 
-<div class="ll-ba-before-after-slider component-spacing ba_grid-cols-container <?= esc_attr( $color_theme ) ?>">
+<div<?= $component_id ? ' id="' . esc_attr( $component_id ) . '"' : '' ?> class="ll-ba-before-after-slider component-spacing ba_grid-cols-container <?= esc_attr( $color_theme ) ?>">
   <div class="ll-ba-before-after-slider__container <?= esc_attr( $layout ) ?>">
     <div class="ll-ba-before-after-slider__content">
       <?php if ( $content ) : ?>

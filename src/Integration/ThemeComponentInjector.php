@@ -212,6 +212,22 @@ class ThemeComponentInjector {
     ];
   }
 
+  // "Jump Link Target" field. Same name and wrapper class as the theme's
+  // ComponentMetaFieldGroup `target_name` field: the theme's admin.js turns every
+  // `.ll-target-name input` into the editable target in the layout's ACF bar, and
+  // templates/partials/components.php passes it to the template as $component_args['id'].
+  // Unprefixed on purpose (the theme reads $component['target_name']).
+  private function targetNameSubField( string $key ): array {
+    return [
+      'key'     => $key,
+      'label'   => 'Target Name',
+      'name'    => 'target_name',
+      '_name'   => 'target_name',
+      'type'    => 'text',
+      'wrapper' => [ 'class' => 'll-target-name' ],
+    ];
+  }
+
   private function postSelectionMethodSubField( string $key, string $name ): array {
     return [
       'key'           => $key,
@@ -363,6 +379,8 @@ class ThemeComponentInjector {
 
     $sub_fields[] = $this->hideProviderSubField( 'field_ll_ba_rba_hide_provider', 'll_ba_related_bna_hide_provider' );
 
+    $sub_fields[] = $this->targetNameSubField( 'field_ll_ba_rba_target_name' );
+
     return [
       'key'        => 'layout_ll_ba_related_bna',
       'name'       => 'll_ba_related_bna',
@@ -492,6 +510,8 @@ class ThemeComponentInjector {
 
     $sub_fields[] = $this->hideProviderSubField( 'field_ll_ba_slider_hide_provider', 'll_ba_slider_hide_provider' );
 
+    $sub_fields[] = $this->targetNameSubField( 'field_ll_ba_slider_target_name' );
+
     return [
       'key'        => 'layout_ll_ba_slider',
       'name'       => 'll_ba_slider',
@@ -596,6 +616,8 @@ class ThemeComponentInjector {
     ];
 
     $sub_fields[] = $this->hideProviderSubField( 'field_ll_ba_bag_grid_hide_provider', 'll_ba_grid_hide_provider' );
+
+    $sub_fields[] = $this->targetNameSubField( 'field_ll_ba_bag_grid_target_name' );
 
     return [
       'key'        => 'layout_ll_ba_grid',

@@ -226,6 +226,7 @@ add_filter( 'll_bag/inject_component_fields/ll_ba_slider',      '__return_false'
 6. Add a `lifted_logic/component/format_data/{layout_name}` filter + format method for data mapping
 7. If the component has a relationship field, also register it via `acf_add_local_field()` in `registerLocalFields()` — the AJAX handler needs this to find the field config when populating the selector
 8. In the template, read fields via `$component_data['{field_name}']` — NOT `get_sub_field()`
+9. Add `$this->targetNameSubField( 'field_{unique}_target_name' )` to the layout's sub_fields and print `$component_args['id']` as the outer element's `id`. The field is the theme's unprefixed `target_name` (wrapper class `ll-target-name`): the theme's admin.js turns it into the "Jump Link Target" in the layout's ACF bar, and the theme's `components.php` passes it (sanitized, or `component-{index}` when empty) as `$component_args['id']`
 
 **Why not `get_sub_field()`:** The theme uses `foreach (get_field('components'))`, not `have_rows()`. There is no ACF row context active when the template is included. All data arrives through `$component_data`.
 
