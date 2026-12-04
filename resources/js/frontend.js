@@ -55,13 +55,11 @@ import { initNsfwModal } from './nsfw-modal.js';
 
 document.querySelectorAll( '.ll-ba-single-page-slider' ).forEach( el => {
   const navEl = el.parentElement?.querySelector( ':scope > .ll-ba-single-page-slider-nav' ) ?? null;
-  const arrowsEl = el.parentElement?.querySelector( ':scope > .ll-ba-single__gallery-arrows' ) ?? null;
 
   const slideCount = el.querySelectorAll( '.splide__slide' ).length;
 
   if ( slideCount <= 1 ) {
     if ( navEl ) navEl.style.display = 'none';
-    if ( arrowsEl ) arrowsEl.style.display = 'none';
     new Splide( el, { drag: false, arrows: false, pagination: false } ).mount();
     return;
   }
@@ -76,17 +74,13 @@ document.querySelectorAll( '.ll-ba-single-page-slider' ).forEach( el => {
     drag: false,
   } );
 
-  // Arrows sit outside the slider (between it and the thumbnails), so wire them by hand.
-  arrowsEl?.querySelector( '.splide__arrow--prev' )?.addEventListener( 'click', () => primary.go( '<' ) );
-  arrowsEl?.querySelector( '.splide__arrow--next' )?.addEventListener( 'click', () => primary.go( '>' ) );
-
   if ( navEl ) {
     const nav = new Splide( navEl, {
       isNavigation: true,
       gap: '6px',
       pagination: false,
-      arrows: slideCount > 5,
-      arrowPath: 'M0.221889 0.203398C0.517741 -0.0677994 0.997411 -0.0677994 1.29326 0.203398L11.4448 9.50895C11.7406 9.78015 11.7406 10.2198 11.4448 10.491L1.29326 19.7966C0.997411 20.0678 0.517741 20.0678 0.221889 19.7966C-0.073963 19.5254 -0.073963 19.0857 0.221889 18.8145L9.83772 10L0.221889 1.18549C-0.073963 0.914293 -0.073963 0.474596 0.221889 0.203398Z',
+      arrows: true, // slideCount > 1 here (single-image posts return above)
+      arrowPath: 'M 0.221889 10.2034 C 0.517741 9.9322 0.997411 9.9322 1.29326 10.2034 L 11.4448 19.5089 C 11.7406 19.7801 11.7406 20.2198 11.4448 20.491 L 1.29326 29.7966 C 0.997411 30.0678 0.517741 30.0678 0.221889 29.7966 C -0.073963 29.5254 -0.073963 29.0857 0.221889 28.8145 L 9.83772 20 L 0.221889 11.1855 C -0.073963 10.9143 -0.073963 10.4746 0.221889 10.2034Z',
       fixedWidth: '80px',
       focus: 'center',
     } );
